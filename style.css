@@ -1,0 +1,161 @@
+/* Pixel Art Style CSS */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+}
+
+body {
+    font-family: 'Press Start 2P', cursive;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    background-attachment: fixed;
+}
+
+/* Pixel Border Effect */
+.pixel-border {
+    border: 4px solid #fff;
+    box-shadow: 
+        inset -4px -4px 0px 0px #000,
+        inset 4px 4px 0px 0px #888,
+        -4px -4px 0px 0px #000,
+        4px 4px 0px 0px #888,
+        0 0 0 4px #000;
+    background: #2d2d2d;
+    padding: 16px;
+}
+
+.pixel-border-inner {
+    border: 3px solid #fff;
+    box-shadow: 
+        inset -3px -3px 0px 0px #000,
+        inset 3px 3px 0px 0px #888;
+}
+
+/* Pixel Text */
+.pixel-text {
+    text-shadow: 
+        2px 2px 0px #000,
+        -1px -1px 0px #000,
+        1px -1px 0px #000,
+        -1px 1px 0px #000;
+    letter-spacing: 1px;
+    line-height: 1.6;
+}
+
+/* Pixel Button */
+.pixel-button {
+    border: 4px solid #fff;
+    box-shadow: 
+        inset -4px -4px 0px 0px #000,
+        inset 4px 4px 0px 0px #888,
+        -4px -4px 0px 0px #000,
+        4px 4px 0px 0px #888;
+    cursor: pointer;
+    position: relative;
+    transform: translate(0, 0);
+    transition: transform 0.1s;
+}
+
+.pixel-button:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 
+        inset -4px -4px 0px 0px #000,
+        inset 4px 4px 0px 0px #888,
+        -2px -2px 0px 0px #000,
+        2px 2px 0px 0px #888;
+}
+
+.pixel-button:active {
+    transform: translate(4px, 4px);
+    box-shadow: 
+        inset -4px -4px 0px 0px #000,
+        inset 4px 4px 0px 0px #888,
+        0px 0px 0px 0px #000;
+}
+
+/* Pixel Icon */
+.pixel-icon {
+    border: 4px solid #fff;
+    box-shadow: 
+        inset -4px -4px 0px 0px #000,
+        inset 4px 4px 0px 0px #888,
+        -4px -4px 0px 0px #000,
+        4px 4px 0px 0px #888;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+/* Pixel Divider */
+.pixel-divider {
+    height: 4px;
+    background: repeating-linear-gradient(
+        90deg,
+        #fff 0px,
+        #fff 4px,
+        #000 4px,
+        #000 8px
+    );
+    margin: 16px 0;
+}
+
+/* Game Card */
+.game-card {
+    position: relative;
+    transform: translate(0, 0);
+    transition: transform 0.1s;
+}
+
+.game-card:hover {
+    transform: translate(-2px, -2px);
+    background: #3a3a3a !important;
+}
+
+.game-card:active {
+    transform: translate(2px, 2px);
+}
+
+.game-card:hover .pixel-icon {
+    animation: none;
+    transform: scale(1.1);
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+    .pixel-text {
+        font-size: 0.6rem;
+    }
+    
+    .pixel-border {
+        padding: 12px;
+    }
+}
+
+/* Scanline effect for extra retro feel */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.03) 0px,
+        rgba(0, 0, 0, 0.03) 1px,
+        transparent 1px,
+        transparent 2px
+    );
+    pointer-events: none;
+    z-index: 9999;
+}
+
